@@ -1,0 +1,35 @@
+{
+  "model_name": "Linear SVM (calibrated)",
+  "best_params": {
+    "clf__estimator__C": "5",
+    "tfidf__ngram_range": "(1, 1)"
+  },
+  "preprocessing_recipe": "B  + placeholders",
+  "preprocessing_config": {
+    "placeholders": true,
+    "stopwords": false,
+    "normalizer": "none",
+    "caps_token": false
+  },
+  "decision_threshold": 0.5,
+  "label_map": {
+    "0": "HAM",
+    "1": "SPAM"
+  },
+  "test_metrics_spam_class": {
+    "Accuracy": 0.9913,
+    "Precision": 0.9841,
+    "Recall": 0.9466,
+    "F1": 0.965
+  },
+  "cv_metrics_spam_class": {
+    "Accuracy": 0.9913,
+    "Precision": 0.9765,
+    "Recall": 0.954,
+    "F1": 0.9651
+  },
+  "n_messages_after_dedup": 5169,
+  "n_train": 4135,
+  "n_test": 1034,
+  "sklearn_version": "1.7.2"
+}

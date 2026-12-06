@@ -1,0 +1,10 @@
+# Training dependencies (notebook, EDA, model comparison, Streamlit app)
+# Install with: pip install -r requirements-train.txt
+# Includes runtime dependencies + training tools
+-r requirements.txt
+pandas
+matplotlib
+seaborn
+jupyter
+nltk
+streamlit
