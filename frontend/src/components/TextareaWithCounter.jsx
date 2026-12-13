@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 
 /**
  * Textarea with character counter and validation.
@@ -11,22 +11,18 @@ export function TextareaWithCounter({
   disabled = false,
   error = null,
 }) {
-  const [charCount, setCharCount] = useState(value?.length || 0);
   const MAX_CHARS = 2000;
+  const charCount = value?.length || 0;
 
   const handleChange = useCallback((e) => {
     const newValue = e.target.value;
-    if (newValue.length <= MAX_CHARS) {
-      onChange(newValue);
-    }
+    if (newValue.length <= MAX_CHARS) onChange(newValue);
   }, [onChange]);
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
-      if (!disabled && value.trim()) {
-        onSubmit();
-      }
+      if (!disabled && value.trim()) onSubmit();
     }
   }, [disabled, value, onSubmit]);
 
@@ -40,11 +36,7 @@ export function TextareaWithCounter({
     <div className="textarea-section">
       <label className="textarea-label" htmlFor="message-input">
         Message to check
-        <span
-          className={`char-counter ${counterClass}`}
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <span id="char-counter" className={`char-counter ${counterClass}`} aria-live="polite" aria-atomic="true">
           {charCount} / {MAX_CHARS}
         </span>
       </label>
@@ -60,12 +52,10 @@ export function TextareaWithCounter({
           maxLength={MAX_CHARS}
           rows={6}
           aria-describedby="char-counter"
-          aria-invalid={charCount > MAX_CHARS}
+          aria-invalid={Boolean(error)}
         />
       </div>
-      {error && (
-        <p className="visually-hidden" role="alert">{error}</p>
-      )}
+      {error && <p className="visually-hidden" role="alert">{error}</p>}
     </div>
   );
 }
