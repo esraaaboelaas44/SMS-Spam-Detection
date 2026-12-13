@@ -932,7 +932,8 @@
 .example-category { color: #9b8057; font-size: .68rem; letter-spacing: .09em; }
 .example-text { color: #303b50; line-height: 1.5; }
 .example-hint { color: #8b9099; }
-.result-area { margin-top: 24px; }
+.result-area { margin-top: 24px; scroll-margin-top: 90px; }
+.detector-card { scroll-margin-top: 90px; }
 .empty-state { padding: 30px 20px; border: 1px dashed #dcd6c9; border-radius: 14px; background: rgba(255,255,255,.55); }
 .empty-state-icon { width: 42px; height: 42px; color: #9b8c72; }
 .empty-state-title { color: #243550; font-size: 1rem; }

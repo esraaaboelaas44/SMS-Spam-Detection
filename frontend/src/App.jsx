@@ -17,6 +17,8 @@ function App() {
   const [error, setError] = useState(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   const textareaRef = useRef(null);
+  const detectorRef = useRef(null);
+  const resultRef = useRef(null);
   const isMountedRef = useRef(true);
 
   useEffect(() => {
@@ -66,12 +68,26 @@ function App() {
     setTimeout(() => textareaRef.current?.focus(), 0);
   }, []);
 
+  const scrollToEl = useCallback((el) => {
+    if (!el) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, []);
+
   const handleExampleSelect = useCallback((text) => {
     setMessage(text);
     setResult(null);
     setError(null);
     setStatus('idle');
-  }, []);
+    // Bring the user back up to the input box
+    scrollToEl(detectorRef.current);
+    setTimeout(() => textareaRef.current?.querySelector('textarea')?.focus({ preventScroll: true }), 400);
+  }, [scrollToEl]);
+
+  // As soon as "Check message" is pressed, glide down to the result area
+  useEffect(() => {
+    if (status === 'loading') scrollToEl(resultRef.current);
+  }, [status, scrollToEl]);
 
   const announce = useCallback((msg) => {
     setLiveAnnouncement(msg);
@@ -109,7 +125,7 @@ function App() {
           <p>Check whether a text message is spam or legitimate.</p>
         </section>
 
-        <section className="detector-card" id="detector" aria-labelledby="detector-heading">
+        <section className="detector-card" id="detector" ref={detectorRef} aria-labelledby="detector-heading">
           <div className="section-heading">
             <div>
               <span className="section-kicker">MESSAGE ANALYSIS</span>
@@ -145,7 +161,7 @@ function App() {
           disabled={status === 'loading'}
         />
 
-        <section className="result-area" aria-label="Classification result">
+        <section className="result-area" id="result" ref={resultRef} aria-label="Classification result">
           {status === 'loading' && <Loading />}
           {status === 'error' && <ErrorPanel message={error} onRetry={handleSubmit} />}
           {status === 'success' && result && <ResultPanel result={result} onAnnounce={announce} />}
