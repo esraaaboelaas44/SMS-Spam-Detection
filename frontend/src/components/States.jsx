@@ -20,11 +20,7 @@ export function ErrorPanel({ message, onRetry, retryLabel = 'Try again' }) {
       <p className="error-message">{message}</p>
       <div className="error-actions">
         {onRetry && (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={onRetry}
-          >
+          <button type="button" className="btn btn-primary" onClick={onRetry}>
             {retryLabel}
           </button>
         )}
@@ -34,9 +30,9 @@ export function ErrorPanel({ message, onRetry, retryLabel = 'Try again' }) {
 }
 
 /**
- * Empty state component.
+ * Empty state shown before a real prediction is available.
  */
-export function EmptyState({ title = 'Ready to check', message = 'Enter a message above or pick an example to get started.' }) {
+export function EmptyState({ title = 'Your result will appear here', message = 'Enter a message above or choose one of the examples to get started.' }) {
   return (
     <div className="empty-state">
       <svg className="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
